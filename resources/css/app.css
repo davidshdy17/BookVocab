@@ -4,6 +4,615 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-serif-body: 'Crimson Pro', 'Lora', Georgia, serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-obsidian: #0E0D10;
+    --color-slate-stone: #161519;
+    --color-slate-elevated: #1E1C22;
+    --color-parchment: #E5DCC5;
+    --color-parchment-dark: #D5C8A8;
+    --color-sepia-ink: #1E1914;
+    --color-gold-tarnished: #C8A96E;
+    --color-gold-border: #4A3E28;
+    --color-ember: #D95B26;
+    --color-soul: #4A8FE7;
+    --color-abyssal: #8B5CF6;
+    --color-emerald-cursed: #10B981;
+    --color-radiant: #EAB308;
+}
+
+/* ==========================================================================
+   THE ARCHIVES — SOULS-LIKE ANCIENT LIBRARY DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+    --bg-obsidian: #0E0D10;
+    --bg-stone: #161519;
+    --bg-stone-light: #1F1D24;
+    --bg-parchment: #E5DCC5;
+    --bg-parchment-edge: #CBBBA0;
+    --ink-sepia: #1E1914;
+    --ink-muted: #9E9484;
+    --ink-light: #EAE0CE;
+    --gold: #C8A96E;
+    --gold-bright: #E5C98B;
+    --gold-dim: #4A3E28;
+    --ember: #D95B26;
+    --soul: #4A8FE7;
+    --abyssal: #8B5CF6;
+    --emerald: #10B981;
+    --radiant: #EAB308;
+}
+
+@layer base {
+    html, body {
+        background-color: var(--bg-obsidian);
+        color: var(--ink-light);
+        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    body {
+        background-image:
+            radial-gradient(ellipse at 50% 0%, rgba(200, 169, 110, 0.06) 0%, transparent 55%),
+            radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.78) 100%),
+            repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.012) 0px,
+                rgba(255, 255, 255, 0.012) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+        background-attachment: fixed;
+    }
+
+    h1, h2, h3, h4, .font-cinzel {
+        font-family: 'Cinzel', Georgia, serif;
+        letter-spacing: 0.06em;
+    }
+
+    .font-manuscript {
+        font-family: 'Crimson Pro', 'Lora', Georgia, serif;
+    }
+}
+
+@layer components {
+    /* Stone Panel & Beveled Borders */
+    .stone-panel {
+        background: linear-gradient(180deg, #19171D 0%, #131216 100%);
+        border: 1px solid var(--gold-dim);
+        box-shadow:
+            inset 0 1px 0 rgba(200, 169, 110, 0.12),
+            inset 0 0 24px rgba(0, 0, 0, 0.65),
+            0 10px 30px rgba(0, 0, 0, 0.6);
+        border-radius: 4px;
+        position: relative;
+    }
+
+    .stone-panel-inner {
+        background: rgba(10, 9, 12, 0.55);
+        border: 1px solid rgba(74, 62, 40, 0.6);
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.75);
+        border-radius: 3px;
+    }
+
+    /* Top Navigation Bar */
+    .archive-navbar {
+        background: linear-gradient(180deg, #17151A 0%, #100F13 100%);
+        border-bottom: 1px solid var(--gold-dim);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    .archive-nav-tab {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #9E9484;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 2px solid transparent;
+        transition: color 0.2s ease, border-color 0.2s ease, text-shadow 0.2s ease;
+        text-align: center;
+        line-height: 1.25;
+    }
+
+    .archive-nav-tab:hover {
+        color: var(--gold-bright);
+    }
+
+    .archive-nav-tab.active {
+        color: var(--gold-bright);
+        border-bottom-color: var(--gold);
+        background: linear-gradient(180deg, transparent 0%, rgba(200, 169, 110, 0.1) 100%);
+        text-shadow: 0 0 12px rgba(200, 169, 110, 0.45);
+    }
+
+    /* Bottom Status Bar */
+    .archive-statusbar {
+        background: linear-gradient(180deg, #121115 0%, #0A090C 100%);
+        border-top: 1px solid var(--gold-dim);
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .kbd-key {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.1rem 0.4rem;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: var(--gold);
+        background: #1B1920;
+        border: 1px solid var(--gold-dim);
+        border-radius: 3px;
+        box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+    }
+
+    /* Buttons */
+    .btn-archive {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.55rem 1.05rem;
+        border-radius: 3px;
+        border: 1px solid var(--gold-dim);
+        background: linear-gradient(180deg, #232028 0%, #17151B 100%);
+        color: var(--ink-light);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-archive:hover:not(:disabled) {
+        border-color: var(--gold);
+        color: var(--gold-bright);
+        box-shadow: 0 0 14px rgba(200, 169, 110, 0.2), inset 0 1px 0 rgba(200, 169, 110, 0.15);
+    }
+
+    .btn-archive:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .btn-archive-gold {
+        border-color: var(--gold);
+        background: linear-gradient(180deg, #4A3A20 0%, #2C2213 100%);
+        color: #F6E6C4;
+        box-shadow: inset 0 1px 0 rgba(255, 232, 179, 0.22), 0 0 16px rgba(200, 169, 110, 0.18);
+    }
+
+    .btn-archive-gold:hover:not(:disabled) {
+        background: linear-gradient(180deg, #5E4A29 0%, #382B18 100%);
+        color: #FFF5DC;
+        box-shadow: 0 0 22px rgba(200, 169, 110, 0.35);
+    }
+
+    .btn-archive-ember {
+        border-color: rgba(217, 91, 38, 0.75);
+        background: linear-gradient(180deg, #5C2612 0%, #351509 100%);
+        color: #FFD9C7;
+        box-shadow: 0 0 15px rgba(217, 91, 38, 0.2);
+    }
+
+    .btn-archive-ember:hover:not(:disabled) {
+        border-color: #F07B48;
+        box-shadow: 0 0 22px rgba(217, 91, 38, 0.45);
+    }
+
+    .btn-archive-danger {
+        border-color: rgba(185, 28, 28, 0.65);
+        background: linear-gradient(180deg, #451515 0%, #290C0C 100%);
+        color: #FCA5A5;
+    }
+
+    .btn-archive-danger:hover:not(:disabled) {
+        border-color: #EF4444;
+        box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
+    }
+
+    /* Form Controls */
+    .archive-input {
+        width: 100%;
+        background: #0B0A0D;
+        border: 1px solid var(--gold-dim);
+        color: var(--ink-light);
+        padding: 0.55rem 0.75rem;
+        border-radius: 3px;
+        font-size: 0.875rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .archive-input:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 2px rgba(200, 169, 110, 0.18);
+    }
+
+    .archive-label {
+        display: block;
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.35rem;
+    }
+
+    /* Gothic Ornamental Divider */
+    .gothic-divider {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 1rem 0;
+    }
+
+    .gothic-divider::before,
+    .gothic-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold-dim) 40%, var(--gold) 50%, var(--gold-dim) 60%, transparent);
+    }
+
+    /* Progress Track */
+    .ember-progress-track {
+        height: 8px;
+        background: #09080B;
+        border: 1px solid var(--gold-dim);
+        border-radius: 999px;
+        overflow: hidden;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .ember-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #8C2D0F 0%, #D95B26 55%, #F5B454 100%);
+        box-shadow: 0 0 10px rgba(217, 91, 38, 0.7);
+        transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tome Card & Shelf */
+    .tome-card {
+        background: linear-gradient(160deg, #1A181F 0%, #121115 100%);
+        border: 1px solid var(--gold-dim);
+        border-radius: 4px;
+        padding: 1rem;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.65), 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .tome-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--gold);
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.65), 0 14px 32px rgba(0, 0, 0, 0.8), 0 0 20px rgba(200, 169, 110, 0.14);
+    }
+
+    .tome-cover-frame {
+        position: relative;
+        width: 92px;
+        height: 132px;
+        flex-shrink: 0;
+        border-radius: 3px;
+        overflow: visible;
+        transition: transform 0.3s ease;
+    }
+
+    .tome-card:hover .tome-cover-frame {
+        transform: scale(1.03);
+    }
+
+    .tome-cover-inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        border-radius: 3px;
+        overflow: hidden;
+        border: 1px solid rgba(200, 169, 110, 0.45);
+        background: linear-gradient(135deg, #2B2118 0%, #17120D 100%);
+        box-shadow: inset 4px 0 8px rgba(0, 0, 0, 0.65), 0 6px 14px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ==========================================================================
+       CUSTOM COVER AURA SYSTEM
+       ========================================================================== */
+    .aura-none .tome-cover-inner {
+        box-shadow: inset 4px 0 8px rgba(0, 0, 0, 0.65), 0 6px 14px rgba(0, 0, 0, 0.7);
+    }
+
+    .aura-ember::before {
+        content: '';
+        position: absolute;
+        inset: -5px;
+        border-radius: 6px;
+        background: radial-gradient(circle, rgba(217, 91, 38, 0.55) 0%, rgba(217, 91, 38, 0) 72%);
+        z-index: 1;
+        animation: aura-ember-flicker 2.8s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .aura-ember .tome-cover-inner {
+        border-color: rgba(217, 91, 38, 0.85);
+        box-shadow: 0 0 18px rgba(217, 91, 38, 0.45), inset 0 0 10px rgba(217, 91, 38, 0.25);
+    }
+
+    .aura-soul::before {
+        content: '';
+        position: absolute;
+        inset: -5px;
+        border-radius: 6px;
+        background: radial-gradient(circle, rgba(74, 143, 231, 0.5) 0%, rgba(74, 143, 231, 0) 72%);
+        z-index: 1;
+        animation: aura-soul-breathe 3.6s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .aura-soul .tome-cover-inner {
+        border-color: rgba(74, 143, 231, 0.8);
+        box-shadow: 0 0 18px rgba(74, 143, 231, 0.4), inset 0 0 10px rgba(74, 143, 231, 0.2);
+    }
+
+    .aura-abyssal::before {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: 6px;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.52) 0%, rgba(139, 92, 246, 0) 72%);
+        z-index: 1;
+        animation: aura-abyssal-pulse 4.2s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .aura-abyssal .tome-cover-inner {
+        border-color: rgba(139, 92, 246, 0.8);
+        box-shadow: 0 0 18px rgba(139, 92, 246, 0.42), inset 0 0 10px rgba(139, 92, 246, 0.25);
+    }
+
+    .aura-emerald::before {
+        content: '';
+        position: absolute;
+        inset: -5px;
+        border-radius: 6px;
+        background: radial-gradient(circle, rgba(16, 185, 129, 0.48) 0%, rgba(16, 185, 129, 0) 72%);
+        z-index: 1;
+        animation: aura-soul-breathe 3.4s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .aura-emerald .tome-cover-inner {
+        border-color: rgba(16, 185, 129, 0.8);
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.38), inset 0 0 10px rgba(16, 185, 129, 0.2);
+    }
+
+    .aura-radiant::before {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: 6px;
+        background: radial-gradient(circle, rgba(234, 179, 8, 0.55) 0%, rgba(234, 179, 8, 0) 72%);
+        z-index: 1;
+        animation: aura-radiant-shimmer 3.2s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .aura-radiant .tome-cover-inner {
+        border-color: rgba(234, 179, 8, 0.85);
+        box-shadow: 0 0 20px rgba(234, 179, 8, 0.45), inset 0 0 12px rgba(234, 179, 8, 0.25);
+    }
+
+    .aura-intensity-low::before { opacity: 0.45; transform: scale(0.95); }
+    .aura-intensity-medium::before { opacity: 0.8; transform: scale(1); }
+    .aura-intensity-high::before { opacity: 1; transform: scale(1.12); filter: brightness(1.2); }
+
+    /* ==========================================================================
+       THE SCRIPTORIUM — AGED PARCHMENT MANUSCRIPT
+       ========================================================================== */
+    .parchment-sheet {
+        background-color: var(--bg-parchment);
+        color: var(--ink-sepia);
+        background-image:
+            radial-gradient(ellipse at center, rgba(229, 220, 197, 0.2) 55%, rgba(166, 144, 108, 0.45) 100%),
+            repeating-linear-gradient(
+                90deg,
+                rgba(120, 95, 65, 0.025) 0px,
+                rgba(120, 95, 65, 0.025) 2px,
+                transparent 2px,
+                transparent 6px
+            );
+        box-shadow:
+            inset 0 0 42px rgba(84, 58, 28, 0.45),
+            inset 0 0 12px rgba(56, 36, 16, 0.55),
+            0 16px 40px rgba(0, 0, 0, 0.75);
+        border: 1px solid #9A845C;
+        border-radius: 3px;
+        position: relative;
+    }
+
+    .parchment-text {
+        font-family: 'Crimson Pro', 'Lora', Georgia, serif;
+        font-size: 1.15rem;
+        line-height: 1.82;
+        color: #1E1914;
+    }
+
+    .scriptorium-word {
+        cursor: pointer;
+        border-radius: 2px;
+        padding: 0 1px;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .scriptorium-word:hover {
+        background-color: rgba(200, 169, 110, 0.35);
+    }
+
+    .scriptorium-word.is-inscribed {
+        border-bottom: 2px solid #C87D20;
+        color: #7C360C;
+        font-weight: 600;
+        background-color: rgba(217, 91, 38, 0.1);
+    }
+
+    .scriptorium-word.is-mastered {
+        border-bottom: 2px solid #2A6FBB;
+        color: #16447A;
+        font-weight: 600;
+        background-color: rgba(74, 143, 231, 0.1);
+    }
+
+    /* Floating Item Description Tooltip */
+    .souls-tooltip {
+        background: linear-gradient(180deg, #1B1920 0%, #111014 100%);
+        border: 1px solid var(--gold);
+        box-shadow:
+            inset 0 0 16px rgba(0, 0, 0, 0.8),
+            0 12px 32px rgba(0, 0, 0, 0.9),
+            0 0 18px rgba(200, 169, 110, 0.22);
+        border-radius: 4px;
+        color: var(--ink-light);
+    }
+
+    /* Grimoire Item Card */
+    .grimoire-item-card {
+        background: linear-gradient(180deg, #18161D 0%, #111015 100%);
+        border: 1px solid var(--gold-dim);
+        border-radius: 4px;
+        padding: 0.75rem 0.85rem;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+        box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .grimoire-item-card:hover,
+    .grimoire-item-card.active {
+        border-color: var(--gold);
+        background: linear-gradient(180deg, #211E28 0%, #16141B 100%);
+    }
+
+    /* 3D Tarot Flashcard */
+    .tarot-perspective {
+        perspective: 1400px;
+    }
+
+    .tarot-card-inner {
+        position: relative;
+        width: 100%;
+        min-height: 360px;
+        transform-style: preserve-3d;
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-card-inner.is-flipped {
+        transform: rotateY(180deg);
+    }
+
+    .tarot-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 6px;
+        background: linear-gradient(165deg, #1B1921 0%, #100F14 100%);
+        border: 2px solid var(--gold-dim);
+        box-shadow:
+            inset 0 0 36px rgba(0, 0, 0, 0.8),
+            0 20px 50px rgba(0, 0, 0, 0.85),
+            0 0 24px rgba(200, 169, 110, 0.12);
+    }
+
+    .tarot-face-back {
+        transform: rotateY(180deg);
+        border-color: var(--gold);
+    }
+
+    /* Floating Dust / Ember Particles */
+    .archive-ember-particle {
+        position: fixed;
+        pointer-events: none;
+        border-radius: 50%;
+        z-index: 1;
+        animation: float-ember linear infinite;
+    }
+
+    .burst-ember {
+        position: fixed;
+        pointer-events: none;
+        border-radius: 50%;
+        z-index: 9999;
+        animation: burst-ember-fly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Modals */
+    .archive-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(6, 5, 8, 0.82);
+        backdrop-filter: blur(4px);
+        z-index: 60;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .archive-modal-backdrop.open {
+        display: flex;
+    }
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+@keyframes aura-ember-flicker {
+    0%, 100% { opacity: 0.72; transform: scale(1); }
+    25% { opacity: 0.95; transform: scale(1.03); }
+    50% { opacity: 0.65; transform: scale(0.99); }
+    75% { opacity: 0.9; transform: scale(1.02); }
+}
+
+@keyframes aura-soul-breathe {
+    0%, 100% { opacity: 0.6; transform: scale(0.98); }
+    50% { opacity: 0.95; transform: scale(1.05); }
+}
+
+@keyframes aura-abyssal-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.97) rotate(0deg); }
+    50% { opacity: 0.92; transform: scale(1.06) rotate(1deg); }
+}
+
+@keyframes aura-radiant-shimmer {
+    0%, 100% { opacity: 0.65; filter: brightness(1); }
+    50% { opacity: 1; filter: brightness(1.25); }
+}
+
+@keyframes float-ember {
+    0% {
+        transform: translateY(105vh) translateX(0) scale(0.8);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.55;
+    }
+    85% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(35px) scale(1.1);
+        opacity: 0;
+    }
+}
+
+@keyframes burst-ember-fly {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx, 40px), var(--ty, -80px)) scale(0);
+        opacity: 0;
+    }
 }

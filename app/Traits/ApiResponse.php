@@ -2,25 +2,51 @@
 
 namespace App\Traits;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 trait ApiResponse
 {
-    protected function success(mixed $data = null, string $message = 'Success', int $code = 200): JsonResponse
+    protected function successResponse(mixed $data = null, string $message = 'Success', int $statusCode = 200): JsonResponse
     {
         return response()->json([
             'success' => true,
             'message' => $message,
-            'data'    => $data,
-        ], $code);
+            'data' => $data,
+        ], $statusCode);
     }
 
-    protected function error(string $message = 'Error', int $code = 400, mixed $errors = null): JsonResponse
+    /**
+     * @param class-string<JsonResource> $resourceClass
+     */
+    protected function paginatedResponse(
+        LengthAwarePaginator $paginator,
+        string $resourceClass,
+        string $message = 'Success'
+    ): JsonResponse {
+        return $this->successResponse([
+            'items' => $resourceClass::collection($paginator->items()),
+            'meta' => [
+                'current_page' => $paginator->currentPage(),
+                'last_page' => $paginator->lastPage(),
+                'per_page' => $paginator->perPage(),
+                'total' => $paginator->total(),
+            ],
+        ], $message);
+    }
+
+    protected function errorResponse(string $message = 'Error', int $statusCode = 400, mixed $errors = null): JsonResponse
     {
-        return response()->json([
+        $payload = [
             'success' => false,
             'message' => $message,
-            'errors'  => $errors,
-        ], $code);
+        ];
+
+        if ($errors !== null) {
+            $payload['errors'] = $errors;
+        }
+
+        return response()->json($payload, $statusCode);
     }
 }

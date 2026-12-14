@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('reading_logs', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('book_id')->constrained('books')->cascadeOnDelete();
+            $table->unsignedInteger('started_page');
+            $table->unsignedInteger('ended_page');
+            $table->date('reading_date')->index();
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }

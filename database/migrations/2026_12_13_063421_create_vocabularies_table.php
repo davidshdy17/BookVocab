@@ -13,7 +13,16 @@ return new class extends Migration
     {
         Schema::create('vocabularies', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('book_id')->constrained('books')->cascadeOnDelete();
+            $table->string('word')->index();
+            $table->string('normalized_word')->index();
+            $table->string('meaning');
+            $table->text('definition');
+            $table->text('example_sentence')->nullable();
+            $table->string('part_of_speech', 64)->nullable();
             $table->timestamps();
+
+            $table->unique(['book_id', 'normalized_word']);
         });
     }
 

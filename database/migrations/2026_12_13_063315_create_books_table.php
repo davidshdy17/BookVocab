@@ -14,12 +14,12 @@ return new class extends Migration
     {
         Schema::create('books', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->string('author');
+            $table->string('title')->index();
+            $table->string('author')->index();
             $table->text('description')->nullable();
-            $table->integer('total_pages');
-            $table->string('cover_url')->nullable();
-            $table->string('status')->default('progress');
+            $table->unsignedInteger('total_pages');
+            $table->string('cover_url', 2048)->nullable();
+            $table->string('status', 32)->default('want_to_read')->index();
             $table->timestamps();
         });
     }

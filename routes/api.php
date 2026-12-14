@@ -1,11 +1,23 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\V1\BookController;
+use App\Http\Controllers\Api\V1\DashboardController;
+use App\Http\Controllers\Api\V1\ReadingLogController;
+use App\Http\Controllers\Api\V1\ReviewController;
+use App\Http\Controllers\Api\V1\VocabularyController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BookController;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::prefix('v1')->name('api.v1.')->group(function (): void {
+    Route::apiResource('books', BookController::class);
 
-Route::resource('books', BookController::class);
+    Route::get('books/{book}/reading-logs', [ReadingLogController::class, 'index']);
+    Route::post('books/{book}/reading-logs', [ReadingLogController::class, 'store']);
+    Route::delete('reading-logs/{readingLog}', [ReadingLogController::class, 'destroy']);
+
+    Route::apiResource('vocabularies', VocabularyController::class);
+
+    Route::get('review/random', [ReviewController::class, 'random']);
+    Route::post('review/{vocabulary}/result', [ReviewController::class, 'storeResult']);
+
+    Route::get('dashboard', [DashboardController::class, 'index']);
+});

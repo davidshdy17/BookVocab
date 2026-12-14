@@ -1,58 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Book & Vocabulary Tracker
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A personal reading companion built with **Laravel 13**, **MySQL 8.x**, **Blade**, and **Vanilla JavaScript** (Fetch API) for tracking books, reading sessions, and English vocabulary.
 
-## About Laravel
+## Features (v1.0)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Dashboard**: Total books, counts by status (`want_to_read`, `reading`, `completed`, `abandoned`), saved vocabulary count, recent reading activity, and 7-day reading/review summary.
+- **My Library**: Create, view, edit, search (title/author), filter by status, paginate, and delete books (with cascade cleanup of reading logs and vocabulary).
+- **Reading Tracker**: Record inclusive reading sessions (`started_page` to `ended_page`), view reading history, delete incorrect sessions, and track completion progress (`highest_page_reached / total_pages * 100`, capped at 100%) separately from total pages read across sessions.
+- **Vocabulary Manager**: Create, edit, search by word, filter by source book, and delete vocabulary entries (with duplicate prevention per normalized word and book).
+- **Vocabulary Review**: Random word flashcard prompt with reveal action (Indonesian meaning, English definition, optional example sentence) and `Known` / `Need Practice` outcome tracking.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend**: Laravel 13 (PHP 8.3+)
+- **Database**: MySQL 8.x (tests use SQLite `:memory:`)
+- **Frontend**: Blade templates, plain CSS (`public/css/app.css`), and modular Vanilla JavaScript (`public/js/*.js`) with no Node.js build step required.
 
-## Learning Laravel
+## Setup & Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. **Install PHP dependencies**:
+   ```bash
+   composer install
+   ```
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. **Configure environment**:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Update `.env` with your MySQL credentials:
+   ```dotenv
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=db_books
+   DB_USERNAME=your_user
+   DB_PASSWORD=your_password
+   ```
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+3. **Run migrations and seed sample data**:
+   ```bash
+   php artisan migrate --seed
+   ```
+   To reset from a clean database:
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
 
-## Agentic Development
+4. **Run the development server**:
+   ```bash
+   php artisan serve
+   ```
+   Open [http://localhost:8000](http://localhost:8000) in your browser.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Running Tests
+
+Automated feature tests cover book management, reading session progress/overlap rules, vocabulary CRUD and duplicate checks, review outcomes, dashboard metrics, and Blade page rendering:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## API Endpoints (`/api/v1`)
 
-## Contributing
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/v1/books` | List books (search, status filter, pagination) |
+| `POST` | `/api/v1/books` | Create a book |
+| `GET` | `/api/v1/books/{book}` | Show book details and progress summary |
+| `PUT/PATCH` | `/api/v1/books/{book}` | Update book details or status |
+| `DELETE` | `/api/v1/books/{book}` | Delete book and dependent records |
+| `GET` | `/api/v1/books/{book}/reading-logs` | List reading sessions for a book |
+| `POST` | `/api/v1/books/{book}/reading-logs` | Record a reading session |
+| `DELETE` | `/api/v1/reading-logs/{readingLog}` | Delete a reading session |
+| `GET` | `/api/v1/vocabularies` | List vocabulary (search, `book_id` filter, pagination) |
+| `POST` | `/api/v1/vocabularies` | Create a vocabulary entry |
+| `GET` | `/api/v1/vocabularies/{vocabulary}` | Show a vocabulary entry |
+| `PUT/PATCH` | `/api/v1/vocabularies/{vocabulary}` | Update a vocabulary entry |
+| `DELETE` | `/api/v1/vocabularies/{vocabulary}` | Delete a vocabulary entry |
+| `GET` | `/api/v1/review/random` | Retrieve a random vocabulary entry for review |
+| `POST` | `/api/v1/review/{vocabulary}/result` | Record `known` or `need_practice` review outcome |
+| `GET` | `/api/v1/dashboard` | Retrieve dashboard summary metrics |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Deployment Limitations (v1.0)
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Authentication is intentionally excluded in Version 1.0.** This application is designed as a single-user tool for local development or a restricted private environment. Do **not** deploy an unauthenticated instance to a public network without adding authentication and access control (e.g., Laravel Sanctum).

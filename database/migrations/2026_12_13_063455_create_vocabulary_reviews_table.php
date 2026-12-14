@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('vocabulary_reviews', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('vocabulary_id')->constrained('vocabularies')->cascadeOnDelete();
+            $table->string('result', 32)->index();
+            $table->timestamp('reviewed_at')->index();
             $table->timestamps();
         });
     }

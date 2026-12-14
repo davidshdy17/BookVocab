@@ -3,7 +3,6 @@
 namespace Database\Factories;
 
 use App\Models\Book;
-use App\Http\Controllers\BookController;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,12 +18,16 @@ class BookFactory extends Factory
     public function definition(): array
     {
         return [
-                'title'       => fake()->sentence(3),
-                'author'      => fake()->name(),
-                'description' => fake()->paragraph(),
-                'total_pages' => fake()->numberBetween(50, 500),
-                'cover_url'   => fake()->imageUrl(),
-                'status'      => fake()->randomElement(['progress', 'completed', 'cancelled']),
-            ];
+            'title' => fake()->sentence(3),
+            'author' => fake()->name(),
+            'description' => fake()->paragraph(),
+            'total_pages' => fake()->numberBetween(80, 500),
+            'cover_url' => null,
+            'status' => fake()->randomElement([
+                Book::STATUS_WANT_TO_READ,
+                Book::STATUS_READING,
+                Book::STATUS_ABANDONED,
+            ]),
+        ];
     }
 }
