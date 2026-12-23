@@ -273,13 +273,19 @@
             example_sentence: exampleInput.value.trim() || null,
         };
 
+        const words = wordInput.value.split(/[\n,;]+/).map((word) => word.trim()).filter(Boolean);
+        const endpoint = isEdit ? `/vocabularies/${id}` : (words.length > 1 ? '/vocabularies/bulk' : '/vocabularies');
+        const requestPayload = !isEdit && words.length > 1
+            ? { ...payload, words }
+            : payload;
+
         setButtonPending(submitBtn, true, isEdit ? 'Amending...' : 'Inscribing...');
         try {
-            const res = await apiFetch(isEdit ? `/vocabularies/${id}` : '/vocabularies', {
+            const res = await apiFetch(endpoint, {
                 method: isEdit ? 'PUT' : 'POST',
-                body: JSON.stringify(payload),
+                body: JSON.stringify(requestPayload),
             });
-            toast(isEdit ? 'Inscription amended.' : 'Word inscribed to Grimoire!');
+            toast(isEdit ? 'Inscription amended.' : (words.length > 1 ? `${res.data?.created_count || words.length} words inscribed.` : 'Word inscribed to Grimoire!'));
             closeModal();
             if (res.data?.id) state.selectedId = res.data.id;
             await loadVocabularies();

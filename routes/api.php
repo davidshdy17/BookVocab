@@ -15,9 +15,11 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::delete('reading-logs/{readingLog}', [ReadingLogController::class, 'destroy']);
 
     Route::apiResource('vocabularies', VocabularyController::class);
+    Route::post('vocabularies/bulk', [VocabularyController::class, 'storeMany']);
 
     Route::get('review/random', [ReviewController::class, 'random']);
     Route::post('review/{vocabulary}/result', [ReviewController::class, 'storeResult']);
+    Route::post('review/reset', [ReviewController::class, 'reset']);
 
     Route::get('dashboard', [DashboardController::class, 'index']);
 });

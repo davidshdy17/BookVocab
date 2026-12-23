@@ -14,6 +14,7 @@
                 <span class="px-2.5 py-1 text-xs font-cinzel border border-[#4A3E28] bg-[#0E0D10] text-[#EAE0CE] rounded-sm" id="review-stat-total">0 Words</span>
                 <span class="px-2.5 py-1 text-xs font-cinzel border border-[#EAB308]/50 bg-[#EAB308]/10 text-[#FDE047] rounded-sm" id="review-stat-known">0 Kindled</span>
                 <span class="px-2.5 py-1 text-xs font-cinzel border border-[#4A8FE7]/50 bg-[#4A8FE7]/10 text-[#93C5FD] rounded-sm" id="review-stat-practice">0 Fading</span>
+                <button type="button" id="review-reset-btn" class="btn-archive !py-1.5 !px-2.5 !text-[10px]">Reset Game</button>
             </div>
         </div>
 
@@ -23,7 +24,7 @@
         </div>
 
         <div id="review-empty" class="stone-panel p-12 text-center" hidden>
-            <p class="font-manuscript italic text-lg text-[#C8B99E]">Your Grimoire holds no inscribed words to test yet.</p>
+            <p id="review-empty-message" class="font-manuscript italic text-lg text-[#C8B99E]">Your Grimoire holds no inscribed words to test yet.</p>
             <a href="{{ route('vocabularies.index') }}" class="btn-archive btn-archive-gold mt-4">Inscribe Words in The Grimoire</a>
         </div>
 

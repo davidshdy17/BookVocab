@@ -8,6 +8,8 @@ use App\Http\Resources\VocabularyResource;
 use App\Models\Vocabulary;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class VocabularyController extends Controller
 {
@@ -51,6 +53,52 @@ class VocabularyController extends Controller
             'Vocabulary entry created successfully.',
             201
         );
+    }
+
+    public function storeMany(Request $request): JsonResponse
+    {
+        $validated = Validator::make($request->all(), [
+            'book_id' => ['required', 'integer', 'exists:books,id'],
+            'words' => ['required', 'array', 'min:1', 'max:100'],
+            'words.*' => ['required', 'string', 'max:255'],
+            'meaning' => ['required', 'string', 'max:255'],
+            'definition' => ['required', 'string'],
+            'part_of_speech' => ['nullable', 'string', 'max:64'],
+            'example_sentence' => ['nullable', 'string'],
+        ])->validate();
+
+        $words = collect($validated['words'])
+            ->map(fn (string $word): string => trim($word))
+            ->filter()
+            ->unique(fn (string $word): string => Vocabulary::normalizeWord($word))
+            ->values();
+
+        if ($words->isEmpty()) {
+            return $this->errorResponse('Enter at least one word.', 422);
+        }
+
+        $existing = Vocabulary::query()
+            ->where('book_id', $validated['book_id'])
+            ->whereIn('normalized_word', $words->map(fn (string $word): string => Vocabulary::normalizeWord($word)))
+            ->pluck('word');
+        $duplicates = $words->filter(fn (string $word): bool => $existing->contains(fn (string $saved): bool => Vocabulary::normalizeWord($saved) === Vocabulary::normalizeWord($word)));
+
+        if ($duplicates->isNotEmpty()) {
+            return $this->errorResponse('Already inscribed for this tome: '.$duplicates->implode(', '), 422);
+        }
+
+        $created = DB::transaction(function () use ($validated, $words) {
+            return $words->map(fn (string $word): Vocabulary => Vocabulary::create([
+                'book_id' => $validated['book_id'],
+                'word' => $word,
+                'meaning' => $validated['meaning'],
+                'definition' => $validated['definition'],
+                'part_of_speech' => $validated['part_of_speech'] ?? null,
+                'example_sentence' => $validated['example_sentence'] ?? null,
+            ]));
+        });
+
+        return $this->successResponse(['created_count' => $created->count()], 'Words inscribed successfully.', 201);
     }
 
     public function show(Vocabulary $vocabulary): JsonResponse

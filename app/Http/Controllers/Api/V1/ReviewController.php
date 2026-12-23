@@ -10,6 +10,7 @@ use App\Models\Vocabulary;
 use App\Models\VocabularyReview;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ReviewController extends Controller
 {
@@ -26,9 +27,10 @@ class ReviewController extends Controller
         }
 
         $query = Vocabulary::query()->with(['book:id,title,author', 'latestReview']);
+        $query->whereDoesntHave('latestReview', fn ($review) => $review->where('result', VocabularyReview::RESULT_KNOWN));
 
         $excludeId = $request->query('exclude_id');
-        if ($totalVocabularies > 1 && $excludeId !== null && ctype_digit((string) $excludeId)) {
+        if ($excludeId !== null && ctype_digit((string) $excludeId) && (clone $query)->count() > 1) {
             $query->where('id', '!=', (int) $excludeId);
         }
 
@@ -38,6 +40,15 @@ class ReviewController extends Controller
             'vocabulary' => $vocabulary ? new VocabularyResource($vocabulary) : null,
             'stats' => $stats,
         ], 'Random vocabulary entry retrieved successfully.');
+    }
+
+    public function reset(): JsonResponse
+    {
+        DB::table('vocabulary_reviews')->delete();
+
+        return $this->successResponse([
+            'stats' => $this->getReviewStats(Vocabulary::count()),
+        ], 'Memory trial reset. Your vocabulary entries are still saved.');
     }
 
     public function storeResult(VocabularyReviewRequest $request, Vocabulary $vocabulary): JsonResponse

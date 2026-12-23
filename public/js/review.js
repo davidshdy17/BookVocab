@@ -28,6 +28,8 @@
     const knownBtn = document.getElementById('mark-known-btn');
     const practiceBtn = document.getElementById('mark-practice-btn');
     const skipBtn = document.getElementById('skip-word-btn');
+    const resetBtn = document.getElementById('review-reset-btn');
+    const emptyMessageEl = document.getElementById('review-empty-message');
 
     let currentVocab = null;
 
@@ -70,6 +72,9 @@
             updateStats(data.stats);
 
             if (!data.vocabulary) {
+                emptyMessageEl.textContent = data.stats?.total_vocabularies
+                    ? 'You remembered every word. Reset the game to begin again.'
+                    : 'Your Grimoire holds no inscribed words to test yet.';
                 emptyEl.hidden = false;
                 return;
             }
@@ -125,6 +130,20 @@
     knownBtn?.addEventListener('click', () => submitResult('known', knownBtn));
     practiceBtn?.addEventListener('click', () => submitResult('need_practice', practiceBtn));
     skipBtn?.addEventListener('click', () => loadNextWord());
+
+    resetBtn?.addEventListener('click', async () => {
+        if (!window.confirm('Reset all memory trial results and start a new game? Your words will stay saved.')) return;
+        resetBtn.disabled = true;
+        try {
+            await apiFetch('/review/reset', { method: 'POST' });
+            currentVocab = null;
+            await loadNextWord();
+        } catch (err) {
+            toast(err.message || 'Could not reset the memory trial.', 'error');
+        } finally {
+            resetBtn.disabled = false;
+        }
+    });
 
     loadNextWord();
 })();

@@ -9,9 +9,11 @@
                     Inspect inscribed words, their meanings, and the tomes from which they were bound.
                 </p>
             </div>
-            <button type="button" id="open-add-vocab-btn" class="btn-archive btn-archive-gold">
-                + Inscribe Word
-            </button>
+            <div class="flex flex-wrap gap-2">
+                <a href="{{ route('backup.download') }}" class="btn-archive">Download Backup</a>
+                <a href="{{ route('exports.words.pdf') }}" target="_blank" class="btn-archive">Export PDF</a>
+                <button type="button" id="open-add-vocab-btn" class="btn-archive btn-archive-gold">+ Inscribe Word(s)</button>
+            </div>
         </div>
 
         <!-- Search & Filter Bar -->
@@ -138,8 +140,8 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="vocab-word-input" class="archive-label">Word *</label>
-                        <input type="text" id="vocab-word-input" name="word" class="archive-input" required>
+                        <label for="vocab-word-input" class="archive-label">Word(s) *</label>
+                        <textarea id="vocab-word-input" name="word" rows="2" class="archive-input" required placeholder="One word per line or separated by commas"></textarea>
                         <div class="field-error" data-error-for="word"></div>
                     </div>
                     <div>
